@@ -251,10 +251,20 @@ TEMPLATE = r"""<!DOCTYPE html>
   /* ---- Landing motion: all of it is switched off under prefers-reduced-motion ---- */
   .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 30; }
   .hero { min-height: 88vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--u)*4); align-items: center; padding-bottom: calc(var(--u)*6); }
-  .hero h1 { font-size: clamp(38px, 5.2vw, 68px); max-width: 14ch; }
+  .hero h1 { font-size: clamp(32px, 4.4vw, 58px); max-width: 15ch; text-transform: uppercase; letter-spacing: -.005em; line-height: 1.05; }
+  .eyebrow::before { content: "[ "; } .eyebrow::after { content: " ]"; }
+  .steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; max-width: 46ch; }
+  .steps li { display: grid; grid-template-columns: 28px 1fr; font-size: 14px; color: var(--graphite); opacity: .25; transform: translateX(-8px); transition: opacity .6s, transform .6s, color .6s; }
+  .steps li::before { content: "0" counter(st); counter-increment: st; font: 11px var(--mono); color: var(--accent); padding-top: 3px; }
+  .steps { counter-reset: st; } .steps li.on { opacity: 1; transform: none; color: var(--ink); }
+  .skip-btn { background: none; border: 0; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--graphite); cursor: pointer; padding: 6px 0; margin-top: 8px; text-decoration: underline; }
+  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+  .how > div { padding: 20px 24px 28px 0; border-right: 1px solid var(--rule); } .how > div + div { padding-left: 24px; } .how > div:last-child { border-right: 0; }
+  .how .tag { font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .how h3 { font: 600 22px/1.2 var(--serif); margin: 10px 0 8px; } .how p { font-size: 14px; color: var(--graphite); margin: 0; }
   .hero h1 em { font-style: italic; color: var(--accent); }
   .hero .cta { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
-  .btn { display: inline-block; padding: 10px 18px; border: 1px solid var(--ink); text-decoration: none; font: 13px var(--mono); letter-spacing: .04em; transition: background .2s, color .2s, transform .2s; }
+  .btn { display: inline-block; border-radius: 999px; padding: 10px 20px; border: 1px solid var(--ink); text-decoration: none; font: 13px var(--mono); letter-spacing: .04em; transition: background .2s, color .2s, transform .2s; }
   .btn:hover { transform: translateY(-2px); } .btn.solid { background: var(--ink); color: var(--paper); } .btn.solid:hover { background: var(--accent); border-color: var(--accent); }
   .btn:not(.solid):hover { background: var(--ink); color: var(--paper); }
   .stage { position: relative; border: 1px solid var(--ink); background: var(--white); aspect-ratio: 1 / 1; max-height: 70vh; width: 100%; }
@@ -280,6 +290,18 @@ TEMPLATE = r"""<!DOCTYPE html>
     #chart .line, #chart .pop { animation: none; stroke-dasharray: none; stroke-dashoffset: 0; } .progress { display: none; }
     .btn, .plate img { transition: none; }
   }
+  /* ---- Playground ---- */
+  .pg { border: 1px solid var(--ink); background: var(--white); }
+  .tabs { display: flex; border-bottom: 1px solid var(--ink); } .tabs button { flex: 1; padding: 12px; font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--paper); border: 0; border-right: 1px solid var(--rule); cursor: pointer; color: var(--graphite); }
+  .tabs button[aria-selected="true"] { background: var(--white); color: var(--ink); box-shadow: inset 0 -3px 0 var(--accent); }
+  .pgbody { display: grid; grid-template-columns: 290px minmax(0, 1fr); } .ctrls { padding: 16px; border-right: 1px solid var(--rule); display: grid; gap: 14px; align-content: start; background: var(--paper); }
+  .ctrls label { display: grid; gap: 4px; font: 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--graphite); }
+  .ctrls label b { color: var(--ink); font-weight: 400; float: right; } .ctrls input[type=range] { width: 100%; accent-color: var(--accent); }
+  .ctrls select { font: 14px var(--sans); padding: 5px; } .ctrls .desc { font-size: 12px; color: var(--graphite); }
+  .pgview { padding: 12px 16px; min-width: 0; } #pgsvg { width: 100%; height: 340px; display: block; } #pgsvg text { font: 11px var(--mono); fill: var(--graphite); }
+  .reads { display: flex; flex-wrap: wrap; gap: 6px 28px; padding-top: 8px; border-top: 1px solid var(--rule); }
+  .reads div { font: 11px var(--mono); color: var(--graphite); text-transform: uppercase; letter-spacing: .05em; } .reads b { display: block; font: 18px var(--mono); color: var(--ink); text-transform: none; }
+  .reads b.bad { color: var(--fail); } .reads b.good { color: var(--pass); } .verdict { font-size: 13px; margin: 8px 0 0; min-height: 3em; }
   #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--paper); padding: 6px 9px; font: 12px/1.4 var(--mono); display: none; z-index: 10; }
   footer { font: 11px/1.7 var(--mono); color: var(--graphite); margin-top: calc(var(--u)*8); border-top: 1px solid var(--rule); padding-top: 12px; }
 
@@ -295,6 +317,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     main { padding: 24px 16px 64px; }
     h1 { font-size: 30px; } .scope { grid-template-columns: 1fr; }
     .hero { grid-template-columns: 1fr; min-height: 0; }
+    .pgbody { grid-template-columns: 1fr; } .ctrls { border-right: 0; border-bottom: 1px solid var(--rule); }
     .instrument { grid-template-columns: 1fr; } aside.inspector { border-left: 0; border-top: 1px solid var(--ink); }
     .plates { grid-template-columns: 1fr; }
     .count { margin-left: 0; }
@@ -313,6 +336,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <li><a href="#top">Intro</a></li>
     <li><a href="#overview">Overview</a></li>
     <li><a href="#convergence">Convergence</a></li>
+    <li><a href="#playground">Playground</a></li>
     <li><a href="#checks">Checks</a></li>
     <li><a href="#figures">Figures</a></li>
     <li><a href="#grading">AI grading</a></li>
@@ -323,8 +347,14 @@ TEMPLATE = r"""<!DOCTYPE html>
   <section class="hero" id="top">
     <div>
       <div class="eyebrow rv">Computational physics · verified</div>
-      <h1 class="rv" style="--i:1">Trust the code only as far as it <em>matches the exact answer.</em></h1>
+      <h1 class="rv" style="--i:1">Simulation built to <em>match the exact answer</em></h1>
       <p class="lede rv" style="--i:2">Four solvers, %%NPASS%% numerical checks and a set of AI-grading tasks, each measured against closed-form or manufactured solutions.</p>
+      <ol class="steps rv" id="steps" style="--i:2">
+        <li>Integrators advance the physics one small time step at a time.</li>
+        <li>The numerical result is compared with the exact or manufactured solution.</li>
+        <li>A check passes only if the error stays under a threshold fixed in advance.</li>
+      </ol>
+      <button class="skip-btn" id="skipseq" type="button">Skip intro</button>
       <div class="cta rv" style="--i:3"><a class="btn solid" href="#convergence">See the convergence study</a><a class="btn" href="#checks">Browse all checks</a></div>
     </div>
     <div class="stage rv" style="--i:2">
@@ -334,6 +364,16 @@ TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </section>
   <div class="marquee" aria-hidden="true"><div id="marq"></div></div>
+
+  <section id="how">
+    <div class="eyebrow rv">Method</div>
+    <h2 class="rv">How a result earns a PASS</h2>
+    <div class="how">
+      <div class="rv"><div class="tag">[ Reference ]</div><h3>An exact answer exists first</h3><p>Kepler's third law, closed-form oscillator and heat solutions, and a manufactured Poisson solution give a target that does not depend on the code under test.</p></div>
+      <div class="rv" style="--i:1"><div class="tag">[ Measurement ]</div><h3>Error is measured, not asserted</h3><p>Energy drift, period error and convergence order are computed by the repo's scripts and written to JSON. This page only displays those files.</p></div>
+      <div class="rv" style="--i:2"><div class="tag">[ Threshold ]</div><h3>Tolerances are fixed in advance</h3><p>Each check states its threshold. A failure or error stops the page from building; skipped checks are shown as not verified.</p></div>
+    </div>
+  </section>
 
   <section id="overview">
     <div class="eyebrow rv">Verification record · %%TIME%%</div>
@@ -376,6 +416,17 @@ TEMPLATE = r"""<!DOCTYPE html>
       </aside>
     </div>
     <p class="note">Reading: a straight line on log-log axes means a power law error ∝ hᵖ. Fitted orders come from only a few mesh levels, so they are estimates, not exact exponents.</p>
+  </section>
+
+  <section id="playground">
+    <div class="eyebrow rv">Playground</div>
+    <h2 class="rv">Break the numerics yourself</h2>
+    <p class="note rv">These are JavaScript ports of the repo's solvers, running live in your browser. They are for building intuition and are <b>not</b> the repo's measured results (those are in the sections above, produced by the Python code). Push a slider into the unstable region and watch the error leave the exact answer behind.</p>
+    <div class="pg rv">
+      <div class="tabs" role="tablist" aria-label="Simulation"></div>
+      <div class="pgbody"><div class="ctrls" id="ctrls"></div>
+        <div class="pgview"><svg id="pgsvg" role="img" aria-label="Simulation output plot"></svg><div class="reads" id="reads" aria-live="polite"></div><p class="verdict" id="verdict"></p></div></div>
+    </div>
   </section>
 
   <section id="checks">
@@ -531,6 +582,128 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
   links.forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-20% 0px -70% 0px" });
 document.querySelectorAll("main section").forEach(s => io.observe(s));
 
+// ---- Playground: live JS ports of the repo's solvers ----
+(function () {
+  const NSV = "http://www.w3.org/2000/svg", sv = document.getElementById("pgsvg");
+  const C = { exact: "#1c1b18", num: "#b4401c", alt: "#1f4e79" };
+  // Minimal line plot. series: [{pts:[[x,y]], c, dash, w}], clipped to the y-range so divergence is visible as leaving the frame.
+  function plot(series, xr, yr, xl, yl, extra) {
+    sv.innerHTML = ""; const W = sv.clientWidth, H = 340, m = { l: 48, r: 14, t: 10, b: 36 };
+    const X = x => m.l + (x - xr[0]) / (xr[1] - xr[0]) * (W - m.l - m.r), Y = y => H - m.b - (y - yr[0]) / (yr[1] - yr[0]) * (H - m.t - m.b);
+    const add = (t, a, par = sv) => { const e = document.createElementNS(NSV, t); for (const k in a) e.setAttribute(k, a[k]); par.appendChild(e); return e; };
+    sv.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    add("clipPath", { id: "cp" }).appendChild(Object.assign(document.createElementNS(NSV, "rect"), {})).setAttribute("x", m.l);
+    const cp = sv.querySelector("#cp rect"); cp.setAttribute("y", m.t); cp.setAttribute("width", W - m.l - m.r); cp.setAttribute("height", H - m.t - m.b);
+    const tick = (v, ax) => { if (ax === "y") { add("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: "#ece8dc" }); add("text", { x: m.l - 6, y: Y(v) + 4, "text-anchor": "end" }).textContent = +v.toPrecision(3); }
+      else { add("line", { x1: X(v), x2: X(v), y1: m.t, y2: H - m.b, stroke: "#ece8dc" }); add("text", { x: X(v), y: H - m.b + 15, "text-anchor": "middle" }).textContent = +v.toPrecision(3); } };
+    for (let i = 0; i <= 4; i++) { tick(yr[0] + (yr[1] - yr[0]) * i / 4, "y"); tick(xr[0] + (xr[1] - xr[0]) * i / 4, "x"); }
+    add("text", { x: (m.l + W - m.r) / 2, y: H - 4, "text-anchor": "middle" }).textContent = xl;
+    add("text", { x: 12, y: H / 2, transform: `rotate(-90 12 ${H / 2})`, "text-anchor": "middle" }).textContent = yl;
+    const g = add("g", { "clip-path": "url(#cp)" });
+    series.forEach(o => add("path", { d: o.pts.filter(p => isFinite(p[1])).map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + "," + Y(Math.max(-1e9, Math.min(1e9, p[1]))).toFixed(1)).join(""),
+      fill: "none", stroke: o.c, "stroke-width": o.w || 2, "stroke-dasharray": o.dash || "" }, g));
+    if (extra) extra(add, X, Y, g);
+    // direct labels so colour is not the only cue
+    series.forEach((o, i) => { if (o.name) { add("line", { x1: m.l + 10, x2: m.l + 34, y1: m.t + 14 + i * 16, y2: m.t + 14 + i * 16, stroke: o.c, "stroke-width": 2, "stroke-dasharray": o.dash || "" });
+      add("text", { x: m.l + 40, y: m.t + 18 + i * 16, style: "fill:#1c1b18" }).textContent = o.name; } });
+  }
+
+  // ---------- 1. Damped oscillator: x'' + 2ζω x' + ω² x = 0, x(0)=1, v(0)=0 ----------
+  function exactOsc(z, w, t) {
+    if (z < 1) { const wd = w * Math.sqrt(1 - z * z); return Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t)); }
+    if (z === 1) return Math.exp(-w * t) * (1 + w * t);
+    const q = w * Math.sqrt(z * z - 1), r1 = -z * w + q, r2 = -z * w - q;
+    return (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1);
+  }
+  function simOsc(v) {
+    const { z, w, dt, method } = v, T = 10, n = Math.min(100000, Math.ceil(T / dt)), h = T / n;
+    const f = (x, u) => [u, -2 * z * w * u - w * w * x]; let x = 1, u = 0; const num = [[0, 1]], ex = [], N = 400;
+    let maxErr = 0, E0 = 0.5 * w * w;
+    for (let i = 1; i <= n; i++) {
+      if (method === "euler") { const [a, b] = f(x, u); x += h * a; u += h * b; }
+      else { const k1 = f(x, u), k2 = f(x + h / 2 * k1[0], u + h / 2 * k1[1]), k3 = f(x + h / 2 * k2[0], u + h / 2 * k2[1]), k4 = f(x + h * k3[0], u + h * k3[1]);
+        x += h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]); u += h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]); }
+      const err = Math.abs(x - exactOsc(z, w, i * h)); maxErr = Math.max(maxErr, isFinite(err) ? err : Infinity);
+      if (i % Math.ceil(n / N) === 0 || i === n) num.push([i * h, x]);
+    }
+    for (let i = 0; i <= N; i++) ex.push([T * i / N, exactOsc(z, w, T * i / N)]);
+    const En = 0.5 * u * u + 0.5 * w * w * x * x;
+    plot([{ pts: ex, c: C.exact, name: "exact", w: 2.2 }, { pts: num, c: C.num, dash: "6 4", name: (method === "rk4" ? "RK4" : "forward Euler") + ", dt=" + h.toPrecision(2) }], [0, T], [-1.5, 1.5], "time t", "x(t)");
+    const regime = z < 1 ? "underdamped" : z === 1 ? "critically damped" : "overdamped";
+    return { reads: [["regime", regime], ["steps", n], ["max |error|", maxErr.toExponential(2), maxErr > 0.05 ? "bad" : "good"], ["final energy / E0", isFinite(En) ? (En / E0).toExponential(2) : "diverged"]],
+      verdict: !isFinite(maxErr) || maxErr > 1 ? "The numerical solution has left the exact one. Reduce dt, or switch from Euler to RK4." :
+        method === "euler" && z < 1 ? "Forward Euler adds energy each step, so the numerical oscillation grows relative to the exact decay. Halve dt: the error halves (first order). RK4 error drops ×16 (fourth order)." :
+        "Error is small. Halve dt and watch it shrink by the method's order (Euler ×2, RK4 ×16) until round-off." };
+  }
+
+  // ---------- 2. Heat equation, FTCS: u_t = u_xx on [0,1], u(0)=u(1)=0, u0 = sin(πx) ----------
+  function simHeat(v) {
+    const N = 20, dx = 1 / N, r = v.r, dt = r * dx * dx, steps = v.steps; let u = Array.from({ length: N + 1 }, (_, j) => Math.sin(Math.PI * j * dx));
+    for (let k = 0; k < steps; k++) { const nu = u.slice(); for (let j = 1; j < N; j++) nu[j] = u[j] + r * (u[j + 1] - 2 * u[j] + u[j - 1]); u = nu; }
+    const t = steps * dt, ex = u.map((_, j) => Math.exp(-Math.PI * Math.PI * t) * Math.sin(Math.PI * j * dx));
+    const maxU = Math.max(...u.map(Math.abs)), err = Math.max(...u.map((q, j) => Math.abs(q - ex[j])));
+    const lim = Math.max(1.2, Math.min(maxU * 1.1, 1e3));
+    plot([{ pts: ex.map((q, j) => [j * dx, q]), c: C.exact, name: "exact", w: 2.2 }, { pts: u.map((q, j) => [j * dx, q]), c: C.num, dash: "6 4", name: `FTCS, r=${r.toFixed(2)}` }], [0, 1], [-lim, lim], "x", `u(x, t=${t.toExponential(1)})`,
+      (add, X, Y) => { add("line", { x1: X(0), x2: X(1), y1: Y(1), y2: Y(1), stroke: "#a3262a", "stroke-dasharray": "2 3" }); });
+    return { reads: [["r", r.toFixed(2), r > 0.5 ? "bad" : "good"], ["steps", steps], ["max |u|", maxU.toExponential(2), maxU > 1.0001 ? "bad" : "good"], ["max |error|", err.toExponential(2)]],
+      verdict: r > 0.5 ? (maxU > 1.0001 ? "r > 0.5: round-off in the highest-frequency mode is amplified every step. max|u| now exceeds the initial maximum of 1 (red dotted line), which heat diffusion can never do. This is the CFL-type instability." : "r > 0.5 is unstable, but with this few steps round-off has not grown visibly yet. Increase the number of steps.") :
+        "r ≤ 0.5: stable. The profile decays like the exact solution, with a small error from the coarse grid (dx = 1/20)." };
+  }
+
+  // ---------- 3. Orbit, G·M = 1, semi-major axis 1, starting at perihelion ----------
+  function simOrbit(v) {
+    const { e, dt, method } = v, orbits = 5, T = 2 * Math.PI, n = Math.min(300000, Math.ceil(orbits * T / dt)), h = orbits * T / n;
+    const acc = (x, y) => { const r3 = Math.hypot(x, y) ** 3; return [-x / r3, -y / r3]; };
+    let x = 1 - e, y = 0, vx = 0, vy = Math.sqrt((1 + e) / (1 - e));
+    const En = () => 0.5 * (vx * vx + vy * vy) - 1 / Math.hypot(x, y), E0 = En(), L0 = x * vy - y * vx; let dE = 0; const tr = [[x, y]]; const stride = Math.ceil(n / 1500);
+    for (let i = 1; i <= n; i++) {
+      if (method === "euler") { const [a, b] = acc(x, y); x += h * vx; y += h * vy; vx += h * a; vy += h * b; }
+      else if (method === "verlet") { let [a, b] = acc(x, y); vx += h / 2 * a; vy += h / 2 * b; x += h * vx; y += h * vy; [a, b] = acc(x, y); vx += h / 2 * a; vy += h / 2 * b; }
+      else { const d = s => { const [a, b] = acc(s[0], s[1]); return [s[2], s[3], a, b]; }, add = (s, k, f) => s.map((q, j) => q + f * k[j]);
+        const s0 = [x, y, vx, vy], k1 = d(s0), k2 = d(add(s0, k1, h / 2)), k3 = d(add(s0, k2, h / 2)), k4 = d(add(s0, k3, h));
+        [x, y, vx, vy] = s0.map((q, j) => q + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])); }
+      const rel = Math.abs((En() - E0) / E0); if (rel > dE || !isFinite(rel)) dE = rel; if (i % stride === 0) tr.push([x, y]);
+      if (!isFinite(rel) || Math.hypot(x, y) > 1e4) break;
+    }
+    const lim = 2.2; plot([{ pts: tr, c: method === "euler" ? C.num : C.alt, w: 1.6, name: { euler: "forward Euler", rk4: "RK4", verlet: "velocity Verlet" }[method] }], [-lim * 1.4, lim * 0.6], [-lim * 0.7, lim * 0.7], "x", "y",
+      (add, X, Y) => { add("circle", { cx: X(0), cy: Y(0), r: 5, fill: "#1c1b18" }); });
+    const dL = Math.abs((x * vy - y * vx - L0) / L0);
+    return { reads: [["max rel. energy drift", isFinite(dE) ? dE.toExponential(2) : "diverged", dE > 1e-2 ? "bad" : "good"], ["angular momentum drift", isFinite(dL) ? dL.toExponential(2) : "—"], ["steps", n], ["orbits", orbits]],
+      verdict: method === "euler" ? "Forward Euler gains energy every step: the orbit spirals outward. Shrinking dt slows the drift only linearly." :
+        method === "verlet" ? "Velocity Verlet is symplectic: energy error stays bounded and oscillates instead of growing, so the ellipse closes. Angular momentum is conserved to round-off." :
+        "RK4 is very accurate for a short run, but its energy error still drifts slowly. Try a large dt, or many orbits." };
+  }
+
+  // ---------- UI ----------
+  const SIMS = [
+    { id: "osc", name: "Damped oscillator", run: simOsc, desc: "x″ + 2ζω x′ + ω² x = 0 on t ∈ [0, 10], with x(0)=1, x′(0)=0. Compared with the closed-form solution.",
+      ctl: [["z", "Damping ζ", 0, 2, .05, 0.2, v => v.toFixed(2)], ["w", "Frequency ω", 0.5, 5, .1, 2, v => v.toFixed(1)], ["dt", "Time step dt", -3, -0.3, .05, -1.5, v => (10 ** v).toPrecision(2), v => 10 ** v]],
+      sel: ["method", "Method", [["euler", "Forward Euler"], ["rk4", "RK4"]], "euler"] },
+    { id: "heat", name: "Heat equation", run: simHeat, desc: "u_t = u_xx on [0,1], u=0 at both ends, u(x,0)=sin(πx). FTCS scheme, dx = 1/20. Stable only if r ≤ 0.5.",
+      ctl: [["r", "Mesh ratio r (stable if ≤ 0.5)", 0.1, 0.8, .01, 0.4, v => v.toFixed(2)], ["steps", "Time steps", 10, 400, 10, 150, v => v]] },
+    { id: "orb", name: "Orbit", run: simOrbit, desc: "Two-body problem, G·M = 1, semi-major axis 1, starting at the closest point. Energy should stay constant.",
+      ctl: [["e", "Eccentricity", 0, 0.8, .05, 0.5, v => v.toFixed(2)], ["dt", "Time step dt", -3, -0.8, .05, -1.8, v => (10 ** v).toPrecision(2), v => 10 ** v]],
+      sel: ["method", "Integrator", [["euler", "Forward Euler"], ["rk4", "RK4"], ["verlet", "Velocity Verlet"]], "verlet"] } ];
+  const tabs = document.querySelector(".tabs"), ctrls = document.getElementById("ctrls"); let cur = 0; const vals = {};
+  function build(i) {
+    cur = i; const S = SIMS[i]; vals[S.id] = vals[S.id] || {};
+    ctrls.innerHTML = `<div class="desc">${S.desc}</div>` + S.ctl.map(([k, l, a, b, st, d, fm, tf], j) => `<label>${l}<b id="o${j}"></b><input type="range" min="${a}" max="${b}" step="${st}" value="${d}" data-k="${k}" data-j="${j}"></label>`).join("") +
+      (S.sel ? `<label>${S.sel[1]}<select data-k="${S.sel[0]}">${S.sel[2].map(([v, t]) => `<option value="${v}"${v === S.sel[3] ? " selected" : ""}>${t}</option>`).join("")}</select></label>` : "") + `<button class="btn" type="button" id="pgreset">Reset</button>`;
+    ctrls.querySelectorAll("input,select").forEach(c => c.addEventListener("input", go)); document.getElementById("pgreset").onclick = () => build(cur);
+    tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-selected", j === i)); go();
+  }
+  function go() {
+    const S = SIMS[cur], v = {};
+    ctrls.querySelectorAll("input").forEach(c => { const [, , , , , , fm, tf] = S.ctl[c.dataset.j]; const raw = +c.value; v[c.dataset.k] = tf ? tf(raw) : raw; document.getElementById("o" + c.dataset.j).textContent = fm(raw); });
+    ctrls.querySelectorAll("select").forEach(c => v[c.dataset.k] = c.value);
+    const out = S.run(v);
+    document.getElementById("reads").innerHTML = out.reads.map(([k, val, cls]) => `<div>${k}<b class="${cls || ""}">${val}</b></div>`).join("");
+    document.getElementById("verdict").textContent = out.verdict;
+  }
+  SIMS.forEach((S, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = S.name; b.onclick = () => build(i); tabs.appendChild(b); });
+  build(0); let rz2; addEventListener("resize", () => { clearTimeout(rz2); rz2 = setTimeout(go, 100); });
+})();
+
 // ---- Landing page motion ----
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Scroll reveal
@@ -540,6 +713,14 @@ document.querySelectorAll(".rv").forEach((n, k) => { if (!n.style.getPropertyVal
 document.querySelectorAll("[data-count]").forEach(n => { const end = +n.dataset.count; if (calm || !end) return; n.textContent = "0";
   new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); const t0 = performance.now();
     (function f(t) { const p = Math.min(1, (t - t0) / 1100); n.textContent = Math.round(end * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(f); })(t0); }).observe(n); });
+// Hero intro: reveal the three statements one by one; Skip (or reduced motion) shows all at once
+(function () {
+  const li = [...document.querySelectorAll("#steps li")], skip = document.getElementById("skipseq"); let i = 0, t;
+  const all = () => { clearInterval(t); li.forEach(x => x.classList.add("on")); skip.hidden = true; };
+  skip.addEventListener("click", all);
+  if (calm) return all();
+  t = setInterval(() => { if (i < li.length) li[i++].classList.add("on"); else all(); }, 1500);
+})();
 // Scroll progress bar
 const prog = document.getElementById("prog");
 addEventListener("scroll", () => { prog.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`; }, { passive: true });
