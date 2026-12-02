@@ -5,9 +5,10 @@ on:
   pull_request:
 
 jobs:
+  # Core suite: pinned pip requirements only. FEM tests are reported as SKIPPED here.
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,6 +16,38 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: pytest -v
+      - run: pytest -v -rs
+      - name: Physics verification report (FEM checks SKIPPED without FEniCSx)
+        run: python scripts/run_verification.py
+      - name: AI evaluation report (graders vs documented scores)
+        run: python scripts/run_ai_evaluation.py
       - name: Figures regenerate without errors
         run: python scripts/make_plots.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports-core
+          path: reports/
+
+  # Optional FEM suite: FEniCSx + Gmsh from conda-forge (environment-fem.yml).
+  test-fem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -el {0}  # login shell so the conda env is active
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          environment-file: environment-fem.yml
+          activate-environment: physics-fem
+          miniforge-version: latest
+      - run: pytest -v -rs tests/test_poisson_fem.py tests/test_poisson.py
+      - run: python scripts/run_poisson_study.py
+      - run: python scripts/run_verification.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports-fem
+          path: |
+            reports/
+            results/

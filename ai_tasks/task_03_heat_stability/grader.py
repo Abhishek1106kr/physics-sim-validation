@@ -7,14 +7,18 @@ Each Fourier mode decays independently, so the exact solution is
     u(x, t) = 100 e^{-alpha pi^2 t} sin(pi x) + 30 e^{-9 alpha pi^2 t} sin(3 pi x).
 """
 
-import importlib.util
 import os
+import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
 
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from sandbox import run_candidate  # noqa: E402
+
 HERE = Path(__file__).parent
+TIMEOUT_S = 30  # wall-clock seconds for the whole candidate run
 ALPHA, NX, T_END = 0.01, 51, 5.0
 DX = 1.0 / (NX - 1)
 
@@ -30,18 +34,22 @@ def exact(x, t):
     return 100 * np.exp(-k) * np.sin(np.pi * x) + 30 * np.exp(-9 * k) * np.sin(3 * np.pi * x)
 
 
-def load_candidate():
+def run(func_name: str, calls=((),)):
+    """Run the candidate named by $CANDIDATE (default: reference_solution.py) in a
+    separate, time-limited process (see ../sandbox.py). Candidate code is never
+    imported into the grader. A timeout or crash fails the fixture, so every
+    criterion is reported as ERROR (score 0)."""
     path = HERE / os.environ.get("CANDIDATE", "reference_solution.py")
-    spec = importlib.util.spec_from_file_location("candidate", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    result = run_candidate(path, func_name, calls, timeout_s=TIMEOUT_S)
+    if not result.ok:
+        pytest.fail(result.error, pytrace=False)
+    return result.results
 
 
 @pytest.fixture(scope="module")
 def result():
-    x, u, dt = load_candidate().solve_heat()
-    return np.asarray(x), np.asarray(u), float(dt)
+    x, u, dt = run("solve_heat")[0]
+    return np.asarray(x, dtype=float), np.asarray(u, dtype=float), float(dt)
 
 
 def test_c1_grid(result):

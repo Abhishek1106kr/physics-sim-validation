@@ -1,51 +1,57 @@
-"""Check the AI-task graders themselves: the reference must pass everything, and
-each flawed answer must fail exactly the criteria its critique.md lists.
+"""Test the AI-task graders themselves.
 
-Each grader runs in a separate pytest subprocess, exactly as a user would run it.
+1. Every reference solution must pass every criterion (10/10).
+2. Every flawed answer must fail *exactly* the criteria its critique lists,
+   and so get exactly the score the README and critique quote.
+3. Adversarial candidates (crash, missing function, stdout noise, closed-form
+   cheat) must be handled without crashing or hanging the grader.
 """
 
-import os
-import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
-TASKS = Path(__file__).parent.parent / "ai_tasks"
+sys.path.insert(0, str(Path(__file__).parent.parent / "ai_tasks"))
+from evaluate import FLAWED, POINTS, REFERENCES, run_grader  # noqa: E402
 
-# task folder -> rubric criteria the flawed answer is expected to fail
-EXPECTED_FAILURES = {
-    "task_01_orbit_period": {"c2", "c3", "c4"},
-    "task_02_damped_oscillator": {"c2", "c3"},
-    "task_03_heat_stability": {"c2", "c3", "c4"},
-}
+CANDIDATES = Path(__file__).parent / "candidates"
+TASK4 = "task_04_poisson_fem"
 
 
-def run_grader(task: str, candidate: str) -> set[str]:
-    """Run grader.py on a candidate file; return the set of failed criteria (e.g. {'c2'})."""
-    env = {**os.environ, "CANDIDATE": candidate}
-    proc = subprocess.run(
-        [sys.executable, "-m", "pytest", "grader.py", "-q", "-rf", "-p", "no:cacheprovider"],
-        cwd=TASKS / task,
-        env=env,
-        capture_output=True,
-        text=True,
-    )
-    # Summary lines look like: "FAILED grader.py::test_c2_period_matches_kepler - ..."
-    failed = set()
-    for line in proc.stdout.splitlines():
-        if line.startswith("FAILED grader.py::test_"):
-            failed.add(line.split("::test_")[1].split("_")[0])
-    if proc.returncode not in (0, 1):  # 1 = some tests failed; anything else is an error
-        pytest.fail(f"grader crashed:\n{proc.stdout}\n{proc.stderr}")
-    return failed
+def test_points_add_up_to_ten():
+    assert all(sum(p.values()) == 10 for p in POINTS.values())
 
 
-@pytest.mark.parametrize("task", sorted(EXPECTED_FAILURES))
-def test_reference_passes_all_criteria(task):
-    assert run_grader(task, "reference_solution.py") == set()
+@pytest.mark.parametrize("task, candidate", REFERENCES)
+def test_reference_passes_all_criteria(task, candidate):
+    r = run_grader(task, candidate)
+    assert (r.failed, r.errored) == (set(), set()), r.messages
+    assert r.score == 10
 
 
-@pytest.mark.parametrize("task", sorted(EXPECTED_FAILURES))
-def test_flawed_answer_fails_expected_criteria(task):
-    assert run_grader(task, "flawed_model_answer.py") == EXPECTED_FAILURES[task]
+@pytest.mark.parametrize("task, candidate", sorted(FLAWED))
+def test_flawed_answer_fails_expected_criteria(task, candidate):
+    expected_failures, expected_score = FLAWED[(task, candidate)]
+    r = run_grader(task, candidate)
+    assert r.errored == set(), "a flawed answer should fail criteria, not crash the grader"
+    assert r.failed == expected_failures, r.messages
+    assert r.score == expected_score
+    assert all(r.messages[c] for c in r.failed), "every failure must carry a diagnostic message"
+
+
+@pytest.mark.parametrize("candidate", ["crashes.py", "no_function.py"])
+def test_broken_candidate_scores_zero_without_crashing_grader(candidate):
+    r = run_grader(TASK4, CANDIDATES / candidate)
+    assert r.errored == set(POINTS[TASK4])  # every criterion reported as ERROR, none as pass
+    assert r.score == 0
+
+
+def test_stdout_noise_does_not_corrupt_results():
+    r = run_grader(TASK4, CANDIDATES / "prints_noise.py")
+    assert (r.failed, r.errored) == (set(), set())
+
+
+def test_closed_form_cheat_does_not_get_full_marks():
+    # Documented limitation (rubric.md): caught here only because its error is exactly 0.
+    assert run_grader(TASK4, CANDIDATES / "closed_form.py").score < 10

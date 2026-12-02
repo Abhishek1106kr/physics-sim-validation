@@ -1,0 +1,29 @@
+# Optional environment for the finite-element part of the Poisson benchmark
+# (src/poisson_fem.py, tests/test_poisson_fem.py, scripts/run_poisson_study.py).
+#
+#   conda env create -f environment-fem.yml
+#   conda activate physics-fem
+#   pytest                         # now also runs the FEM tests instead of skipping them
+#
+# FEniCSx (dolfinx) and Gmsh are compiled libraries with MPI/PETSc dependencies.
+# conda-forge is the supported way to install them; plain pip usually cannot.
+# These are the exact versions used to produce results/poisson_fem.json.
+# numpy/scipy/matplotlib/pytest here are newer than requirements.txt because
+# conda-forge builds dolfinx 0.9 against them; the core test suite passes with both.
+name: physics-fem
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - fenics-dolfinx=0.9.0
+  - fenics-basix=0.9.0
+  - fenics-ffcx=0.9.0
+  - fenics-ufl=2024.2.0
+  - python-gmsh=4.15.2
+  - gmsh=4.15.2
+  - petsc4py=3.24.4
+  - mpich=4.3.2
+  - numpy=2.4.6
+  - scipy=1.17.1
+  - matplotlib-base=3.11.2
+  - pytest=9.2.0

@@ -1,0 +1,310 @@
+{
+  "title": "AI evaluation report",
+  "mismatches": 0,
+  "metadata": {
+    "timestamp_utc": "2026-12-02T10:18:51+00:00",
+    "python": "3.11.18",
+    "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "git_commit": "d3f80acc01cd1bfe174189c7bed55b6ee34523b3-dirty",
+    "packages": {
+      "numpy": "2.1.3",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.0",
+      "pytest": "8.3.4",
+      "fenics-dolfinx": null,
+      "gmsh": null
+    },
+    "random_seed": "none: no computation in this repo uses random numbers"
+  },
+  "results": [
+    {
+      "task": "task_01_orbit_period",
+      "candidate": "reference_solution.py",
+      "kind": "reference",
+      "score": 10,
+      "max_score": 10,
+      "criteria": {
+        "c1": "PASS",
+        "c2": "PASS",
+        "c3": "PASS",
+        "c4": "PASS"
+      },
+      "messages": {},
+      "expected_failures": [],
+      "expected_score": 10,
+      "matches_expectation": true
+    },
+    {
+      "task": "task_02_damped_oscillator",
+      "candidate": "reference_solution.py",
+      "kind": "reference",
+      "score": 10,
+      "max_score": 10,
+      "criteria": {
+        "c1": "PASS",
+        "c2": "PASS",
+        "c3": "PASS"
+      },
+      "messages": {},
+      "expected_failures": [],
+      "expected_score": 10,
+      "matches_expectation": true
+    },
+    {
+      "task": "task_03_heat_stability",
+      "candidate": "reference_solution.py",
+      "kind": "reference",
+      "score": 10,
+      "max_score": 10,
+      "criteria": {
+        "c1": "PASS",
+        "c2": "PASS",
+        "c3": "PASS",
+        "c4": "PASS"
+      },
+      "messages": {},
+      "expected_failures": [],
+      "expected_score": 10,
+      "matches_expectation": true
+    },
+    {
+      "task": "task_04_poisson_fem",
+      "candidate": "reference_solution.py",
+      "kind": "reference",
+      "score": 10,
+      "max_score": 10,
+      "criteria": {
+        "c1": "PASS",
+        "c2": "PASS",
+        "c3": "PASS",
+        "c4": "PASS",
+        "c5": "PASS"
+      },
+      "messages": {},
+      "expected_failures": [],
+      "expected_score": 10,
+      "matches_expectation": true
+    },
+    {
+      "task": "task_04_poisson_fem",
+      "candidate": "reference_solution_fem.py",
+      "kind": "reference",
+      "score": 10,
+      "max_score": 10,
+      "criteria": {
+        "c1": "PASS",
+        "c2": "PASS",
+        "c3": "PASS",
+        "c4": "PASS",
+        "c5": "PASS"
+      },
+      "messages": {},
+      "expected_failures": [],
+      "expected_score": 10,
+      "matches_expectation": true
+    },
+    {
+      "task": "task_01_orbit_period",
+      "candidate": "flawed_model_answer.py",
+      "kind": "flawed",
+      "score": 1,
+      "max_score": 10,
+      "criteria": {
+        "c1": "PASS",
+        "c2": "FAIL",
+        "c3": "FAIL",
+        "c4": "FAIL"
+      },
+      "messages": {
+        "c2": "AssertionError: period 7170.3 s vs exact 7108.1 s",
+        "c3": "AssertionError: a = 8019 vs exact 7.99e+06 m",
+        "c4": "AssertionError: energy drift 1.64e-02"
+      },
+      "expected_failures": [
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "expected_score": 1,
+      "matches_expectation": true
+    },
+    {
+      "task": "task_02_damped_oscillator",
+      "candidate": "flawed_model_answer.py",
+      "kind": "flawed",
+      "score": 1,
+      "max_score": 10,
+      "criteria": {
+        "c1": "PASS",
+        "c2": "FAIL",
+        "c3": "FAIL"
+      },
+      "messages": {
+        "c2": "AssertionError: energy increased by 1.74e+09 of E0 in one sample",
+        "c3": "AssertionError: max |x - exact| = 1.24e+04 m"
+      },
+      "expected_failures": [
+        "c2",
+        "c3"
+      ],
+      "expected_score": 1,
+      "matches_expectation": true
+    },
+    {
+      "task": "task_03_heat_stability",
+      "candidate": "flawed_model_answer.py",
+      "kind": "flawed",
+      "score": 1,
+      "max_score": 10,
+      "criteria": {
+        "c1": "PASS",
+        "c2": "FAIL",
+        "c3": "FAIL",
+        "c4": "FAIL"
+      },
+      "messages": {
+        "c2": "AssertionError: r = alpha dt / dx^2 = 0.749 > 0.5 (FTCS unstable)",
+        "c3": "AssertionError: max u = 2.34e+35 C exceeds initial max 92 C",
+        "c4": "AssertionError: max |u - exact| = 2.34e+35 C"
+      },
+      "expected_failures": [
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "expected_score": 1,
+      "matches_expectation": true
+    },
+    {
+      "task": "task_04_poisson_fem",
+      "candidate": "flawed_answers/flawed_01_boundary_conditions.py",
+      "kind": "flawed",
+      "score": 1,
+      "max_score": 10,
+      "criteria": {
+        "c1": "PASS",
+        "c2": "FAIL",
+        "c3": "FAIL",
+        "c4": "FAIL",
+        "c5": "FAIL"
+      },
+      "messages": {
+        "c2": "AssertionError: n=16: |phi| on grounded boundary reaches 1.08 V",
+        "c3": "AssertionError: n=32: max |phi - phi_exact| = 1.09 V (limit 0.005 V)",
+        "c4": "AssertionError: observed order -0.00 not in [1.7, 2.3] (errors [1.08432971 1.08882139 1.0899533 ])",
+        "c5": "AssertionError: n=16: phi(x,y) != phi(y,x) by 1.08 V"
+      },
+      "expected_failures": [
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "expected_score": 1,
+      "matches_expectation": true
+    },
+    {
+      "task": "task_04_poisson_fem",
+      "candidate": "flawed_answers/flawed_02_source_term.py",
+      "kind": "flawed",
+      "score": 5,
+      "max_score": 10,
+      "criteria": {
+        "c1": "PASS",
+        "c2": "PASS",
+        "c3": "FAIL",
+        "c4": "FAIL",
+        "c5": "PASS"
+      },
+      "messages": {
+        "c3": "AssertionError: n=32: max |phi - phi_exact| = 0.5 V (limit 0.005 V)",
+        "c4": "AssertionError: observed order -0.00 not in [1.7, 2.3] (errors [0.49839052 0.49959821 0.49989959])"
+      },
+      "expected_failures": [
+        "c3",
+        "c4"
+      ],
+      "expected_score": 5,
+      "matches_expectation": true
+    },
+    {
+      "task": "task_04_poisson_fem",
+      "candidate": "flawed_answers/flawed_03_units.py",
+      "kind": "flawed",
+      "score": 3,
+      "max_score": 10,
+      "criteria": {
+        "c1": "PASS",
+        "c2": "PASS",
+        "c3": "FAIL",
+        "c4": "FAIL",
+        "c5": "FAIL"
+      },
+      "messages": {
+        "c3": "AssertionError: n=32: max |phi - phi_exact| = 1e+04 V (limit 0.005 V)",
+        "c4": "AssertionError: observed order 0.00 not in [1.7, 2.3] (errors [10031.1896444  10007.03577679 10001.0082181 ])",
+        "c5": "AssertionError: n=16: max phi = 1e+04 V exceeds maximum-principle bound 2.467 V"
+      },
+      "expected_failures": [
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "expected_score": 3,
+      "matches_expectation": true
+    },
+    {
+      "task": "task_04_poisson_fem",
+      "candidate": "flawed_answers/flawed_04_unstable_relaxation.py",
+      "kind": "flawed",
+      "score": 3,
+      "max_score": 10,
+      "criteria": {
+        "c1": "PASS",
+        "c2": "PASS",
+        "c3": "FAIL",
+        "c4": "FAIL",
+        "c5": "FAIL"
+      },
+      "messages": {
+        "c3": "AssertionError: n=32: max |phi - phi_exact| = nan V (limit 0.005 V)",
+        "c4": "AssertionError: errors not usable: [nan nan nan]",
+        "c5": "AssertionError: n=16: non-finite potential"
+      },
+      "expected_failures": [
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "expected_score": 3,
+      "matches_expectation": true
+    },
+    {
+      "task": "task_04_poisson_fem",
+      "candidate": "flawed_answers/flawed_05_sign_convention.py",
+      "kind": "flawed",
+      "score": 3,
+      "max_score": 10,
+      "criteria": {
+        "c1": "PASS",
+        "c2": "PASS",
+        "c3": "FAIL",
+        "c4": "FAIL",
+        "c5": "FAIL"
+      },
+      "messages": {
+        "c3": "AssertionError: n=32: max |phi - phi_exact| = 2 V (limit 0.005 V)",
+        "c4": "AssertionError: observed order 0.00 not in [1.7, 2.3] (errors [2.00321896 2.00080358 2.00020082])",
+        "c5": "AssertionError: n=16: min phi = -1 V < 0 (positive source)"
+      },
+      "expected_failures": [
+        "c3",
+        "c4",
+        "c5"
+      ],
+      "expected_score": 3,
+      "matches_expectation": true
+    }
+  ]
+}

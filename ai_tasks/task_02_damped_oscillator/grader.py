@@ -6,14 +6,18 @@ Run:  pytest grader.py                                    (grades reference_solu
 Ground truth is the closed-form underdamped solution, written out here.
 """
 
-import importlib.util
 import os
+import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
 
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from sandbox import run_candidate  # noqa: E402
+
 HERE = Path(__file__).parent
+TIMEOUT_S = 30  # wall-clock seconds for the whole candidate run
 OMEGA0, ZETA, X0, V0 = 2 * np.pi, 0.1, 0.05, 0.0
 T = np.linspace(0.0, 20.0, 2001)
 
@@ -27,18 +31,22 @@ def exact_x(t):
     return np.exp(-ZETA * OMEGA0 * t) * (X0 * np.cos(omega_d * t) + b * np.sin(omega_d * t))
 
 
-def load_candidate():
+def run(func_name: str, calls=((),)):
+    """Run the candidate named by $CANDIDATE (default: reference_solution.py) in a
+    separate, time-limited process (see ../sandbox.py). Candidate code is never
+    imported into the grader. A timeout or crash fails the fixture, so every
+    criterion is reported as ERROR (score 0)."""
     path = HERE / os.environ.get("CANDIDATE", "reference_solution.py")
-    spec = importlib.util.spec_from_file_location("candidate", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    result = run_candidate(path, func_name, calls, timeout_s=TIMEOUT_S)
+    if not result.ok:
+        pytest.fail(result.error, pytrace=False)
+    return result.results
 
 
 @pytest.fixture(scope="module")
 def xv():
-    x, v = load_candidate().simulate(T)
-    return np.asarray(x), np.asarray(v)
+    x, v = run("simulate", [(T.tolist(),)])[0]
+    return np.asarray(x, dtype=float), np.asarray(v, dtype=float)
 
 
 def test_c1_shapes(xv):
