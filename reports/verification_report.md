@@ -2,9 +2,9 @@
 
 **Overall: PASS** — 34 passed, 0 failed, 0 errors, 0 skipped.
 
-- Generated (UTC): 2026-12-02T10:18:37+00:00
+- Generated (UTC): 2026-12-02T11:26:46+00:00
 - Python 3.11.15 on Linux-6.8.0-1070-azure-x86_64-with-glibc2.39
-- Git commit: `d3f80acc01cd1bfe174189c7bed55b6ee34523b3-dirty`
+- Git commit: `0bf55c466316fd359cd1720ed7f3a3ba02efa8e0`
 - Packages: numpy 2.4.6, scipy 1.17.1, matplotlib 3.11.2, pytest 9.2.0, fenics-dolfinx 0.9.0, gmsh 4.15.2
 - Not installed: none
 
@@ -38,7 +38,7 @@
 | PASS | convergence | FD convergence order (L2) | 2 | in [1.9, 2.1] | l2 norm, n = [16, 32, 64, 128]; theory 2 |
 | PASS | convergence | FD convergence order (energy) | 2 | in [1.9, 2.1] | energy norm, n = [16, 32, 64, 128]; theory 2 |
 | PASS | physical constraint | FD discrete maximum principle | 0.00241 | >= 0 | min over interior nodes; f >= 0, u = 0 on boundary  =>  u >= 0 |
-| PASS | cost | FD solve time, n = 256 | 0.372 | < 30 | n = 256 (65 025 unknowns), wall-clock, machine-dependent |
+| PASS | cost | FD solve time, n = 256 | 0.473 | < 30 | n = 256 (65 025 unknowns), wall-clock, machine-dependent |
 | PASS | residual | FEM linear-solve residual | 3.96e-13 | < 1e-10 | P1, h = 0.0125, PETSc LU |
 | PASS | convergence | FEM P1 L2 order | 2.02 | in [1.8, 2.2] | P1, l2 norm vs h_max; theory 2 |
 | PASS | convergence | FEM P1 energy order | 1.01 | in [0.85, 1.15] | P1, energy norm vs h_max; theory 1 |

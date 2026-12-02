@@ -2,7 +2,7 @@
 
 Graded 13 candidate files by running each task's `grader.py`. **13/13** results match the scores documented in the critiques.
 
-- Generated (UTC): 2026-12-02T10:18:51+00:00, commit `d3f80acc01cd1bfe174189c7bed55b6ee34523b3-dirty`
+- Generated (UTC): 2026-12-02T11:26:46+00:00, commit `0bf55c466316fd359cd1720ed7f3a3ba02efa8e0`
 
 | Task | Candidate | Kind | Score | Criteria | Matches critique |
 |---|---|---|---|---|---|

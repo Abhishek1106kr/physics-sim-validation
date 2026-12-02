@@ -2,18 +2,18 @@
   "title": "AI evaluation report",
   "mismatches": 0,
   "metadata": {
-    "timestamp_utc": "2026-12-02T10:18:51+00:00",
-    "python": "3.11.18",
+    "timestamp_utc": "2026-12-02T11:26:46+00:00",
+    "python": "3.11.15",
     "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
     "machine": "x86_64",
-    "git_commit": "d3f80acc01cd1bfe174189c7bed55b6ee34523b3-dirty",
+    "git_commit": "0bf55c466316fd359cd1720ed7f3a3ba02efa8e0",
     "packages": {
-      "numpy": "2.1.3",
-      "scipy": "1.15.3",
-      "matplotlib": "3.10.0",
-      "pytest": "8.3.4",
-      "fenics-dolfinx": null,
-      "gmsh": null
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0",
+      "fenics-dolfinx": "0.9.0",
+      "gmsh": "4.15.2"
     },
     "random_seed": "none: no computation in this repo uses random numbers"
   },
