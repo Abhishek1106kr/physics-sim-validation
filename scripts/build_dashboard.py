@@ -124,7 +124,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f2ea">
 <title>Physics Verification Lab</title>
 <style>
   /* ---- Design tokens: every colour, size and font below comes from here. ---- */
@@ -322,6 +323,37 @@ TEMPLATE = r"""<!DOCTYPE html>
     .plates { grid-template-columns: 1fr; }
     .count { margin-left: 0; }
   }
+  /* ---- Phone layout (<= 640px): thumb-reachable bottom tab bar, 44px touch targets, tables as stacked cards ---- */
+  @media (max-width: 640px) {
+    body { font-size: 16px; padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+    nav.rail { position: fixed; top: auto; bottom: 0; left: 0; right: 0; z-index: 40; padding: 0 0 env(safe-area-inset-bottom); gap: 0;
+               border-bottom: 0; border-top: 1px solid var(--ink); background: var(--white); }
+    nav.rail .brand { display: none; }
+    nav.rail ol { width: 100%; } nav.rail li { flex: 1 0 auto; }
+    nav.rail li a { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 14px; font: 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; border-bottom: 0; border-top: 3px solid transparent; }
+    nav.rail li a[aria-current="true"] { border-top-color: var(--accent); border-bottom-color: transparent; background: var(--paper); }
+    main { padding: 20px 16px 24px; } section { margin-top: 40px; padding-top: 28px; } h2 { font-size: 24px; } .lede { font-size: 17px; }
+    /* hero: the live simulation first, then the words */
+    .hero { padding-bottom: 0; gap: 20px; } .hero > .stage { order: -1; aspect-ratio: 4 / 3; max-height: 42vh; } .hero h1 { font-size: 30px; }
+    .hero .cta { flex-direction: column; } .btn { text-align: center; padding: 14px 20px; font-size: 14px; }
+    .stage .cap { display: none; } .skip-btn { padding: 12px 0; }
+    .ledger { grid-template-columns: repeat(2, 1fr); } .how > div, .how > div + div { padding: 16px 0; border-right: 0; border-bottom: 1px solid var(--rule); }
+    /* controls: >=44px targets, 16px text stops iOS zooming into fields */
+    .filters { display: grid; gap: 12px; } .filters input, .filters select, .ctrls select { font-size: 16px; min-height: 44px; width: 100%; }
+    .seg span, .ser label { min-height: 44px; display: inline-flex; align-items: center; } .seg span { padding: 0 14px; }
+    .ctrls input[type=range] { height: 32px; } .tabs button { padding: 14px 4px; font-size: 11px; letter-spacing: .02em; }
+    #chart { height: 300px; } #pgsvg { height: 280px; } .plot { padding: 12px 10px 4px; } .pgview { padding: 10px; }
+    .reads { gap: 8px 20px; } .tablewrap { max-height: 220px; }
+    dialog { max-width: 100vw; width: 100vw; padding: 8px; } dialog button { min-height: 44px; padding: 0 20px; }
+    /* tables become cards: each cell shows its column name */
+    table.cards thead { display: none; } table.cards, table.cards tbody, table.cards tr, table.cards td { display: block; width: 100%; }
+    table.cards tr { border: 1px solid var(--rule); background: var(--white); margin: 0 0 10px; padding: 8px 12px; }
+    table.cards td { border: 0; padding: 3px 0; display: grid; grid-template-columns: 96px 1fr; gap: 8px; }
+    table.cards td::before { content: attr(data-label); font: 11px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--graphite); padding-top: 2px; }
+    table.cards tr[hidden] { display: none; } .scroll { max-height: none; overflow: visible; border-top: 0; }
+    .marquee div { font-size: 11px; } code { overflow-wrap: anywhere; } table.cards td > .st { justify-self: start; }
+  }
+  @media (hover: none) { .btn:hover, .plate button:hover img { transform: none; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   @media print { nav.rail, .filters, .toolbar { display: none; } .shell { display: block; } body { background: #fff; } }
 </style>
@@ -721,6 +753,10 @@ document.querySelectorAll("[data-count]").forEach(n => { const end = +n.dataset.
   if (calm) return all();
   t = setInterval(() => { if (i < li.length) li[i++].classList.add("on"); else all(); }, 1500);
 })();
+// Phone cards: copy each column header onto its cells so the stacked-card layout can label them
+document.querySelectorAll("table").forEach(t => { const th = [...t.querySelectorAll("thead th")].map(h => h.textContent);
+  if (t.id === "convtable" || !th.length) return; t.classList.add("cards");
+  t.querySelectorAll("tbody tr").forEach(r => [...r.children].forEach((c, i) => c.dataset.label = th[i])); });
 // Scroll progress bar
 const prog = document.getElementById("prog");
 addEventListener("scroll", () => { prog.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`; }, { passive: true });
