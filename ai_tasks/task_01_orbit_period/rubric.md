@@ -23,8 +23,11 @@ Partial-credit rules (fixed before grading):
 - A solution that computes T from Kepler's law instead of the simulation violates the prompt:
   C2 is scored 0 even if the number is right (checked by human review; the automated grader
   only checks the number).
-- Runtime over 10 s: score 0 (the CI timeout enforces this).
+- Runtime over 10 s: score 0. The grader runs the candidate in a separate process
+  (`../sandbox.py`) and kills it after 10 s of wall-clock time; every criterion is then
+  reported as ERROR.
 
-Why these tolerances: RK4 at dt = 1 s reaches ~10⁻¹⁴ energy drift and ~10⁻⁹ period error,
+Why these tolerances: RK4 at dt = 1 s reaches 1.7 × 10⁻¹⁴ energy drift and 1.5 × 10⁻¹² relative
+period error (measured),
 so 10⁻⁶ and 10⁻³ leave a wide margin for any reasonable correct method (RK4, Verlet,
 adaptive) while still rejecting forward Euler at any step size that runs in time.

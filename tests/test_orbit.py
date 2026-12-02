@@ -56,3 +56,29 @@ def test_convergence_order(method, n_steps, expected_order):
     errors = np.array([orbit.endpoint_error(method, A, E, n) for n in n_steps])
     slope = orbit.convergence_slope(T / n_steps, errors)
     assert slope == pytest.approx(expected_order, abs=0.2)
+
+
+@pytest.mark.parametrize(
+    "a, e, dt, n_steps",
+    [
+        (-1.0, 0.5, 0.01, 10),   # negative semi-major axis
+        (1.0, 1.0, 0.01, 10),    # parabolic: not a bound orbit, no period
+        (1.0, -0.1, 0.01, 10),   # negative eccentricity
+        (1.0, 0.5, 0.0, 10),     # zero time step
+        (1.0, 0.5, -0.01, 10),   # negative time step
+        (1.0, 0.5, 0.01, 10.5),  # non-integer step count
+    ],
+)
+def test_invalid_parameters_rejected(a, e, dt, n_steps):
+    with pytest.raises((ValueError, TypeError)):
+        orbit.simulate("rk4", a, e, dt, n_steps)
+
+
+def test_unknown_method_rejected():
+    with pytest.raises(ValueError, match="unknown method"):
+        orbit.simulate("leapfrog", A, E, T / 100, 10)
+
+
+def test_collision_is_reported():
+    with pytest.raises(ZeroDivisionError):
+        orbit.acceleration(np.zeros(2))

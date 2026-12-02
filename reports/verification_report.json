@@ -1,0 +1,334 @@
+{
+  "title": "Physics verification report",
+  "overall": "PASS",
+  "counts": {
+    "PASS": 34,
+    "FAIL": 0,
+    "SKIPPED": 0,
+    "ERROR": 0
+  },
+  "metadata": {
+    "timestamp_utc": "2026-12-02T11:26:46+00:00",
+    "python": "3.11.15",
+    "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "git_commit": "0bf55c466316fd359cd1720ed7f3a3ba02efa8e0",
+    "packages": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "matplotlib": "3.11.2",
+      "pytest": "9.2.0",
+      "fenics-dolfinx": "0.9.0",
+      "gmsh": "4.15.2"
+    },
+    "random_seed": "none: no computation in this repo uses random numbers"
+  },
+  "checks": [
+    {
+      "name": "Orbit period vs Kepler (RK4)",
+      "category": "accuracy",
+      "status": "PASS",
+      "value": 1.74119678073699e-10,
+      "threshold": "< 0.0001",
+      "detail": "rk4, 2000 steps/orbit, vs Kepler T = 2 pi a^1.5",
+      "runtime_s": 0.09247743600008107
+    },
+    {
+      "name": "Orbit period vs Kepler (Verlet)",
+      "category": "accuracy",
+      "status": "PASS",
+      "value": 4.064172694684465e-05,
+      "threshold": "< 0.0001",
+      "detail": "verlet, 2000 steps/orbit, vs Kepler T = 2 pi a^1.5",
+      "runtime_s": 0.05199922900010279
+    },
+    {
+      "name": "Energy drift (RK4)",
+      "category": "conservation",
+      "status": "PASS",
+      "value": 2.0042723036794988e-10,
+      "threshold": "< 0.0001",
+      "detail": "rk4, 10 orbits",
+      "runtime_s": 0.7119170810001378
+    },
+    {
+      "name": "Energy drift (Verlet)",
+      "category": "conservation",
+      "status": "PASS",
+      "value": 2.682286494160023e-05,
+      "threshold": "< 0.0001",
+      "detail": "verlet, 10 orbits",
+      "runtime_s": 0.19490448999931687
+    },
+    {
+      "name": "Angular momentum drift (Verlet)",
+      "category": "conservation",
+      "status": "PASS",
+      "value": 3.1664785569116024e-14,
+      "threshold": "< 0.0001",
+      "detail": "verlet, 10 orbits",
+      "runtime_s": 0.19306578299983812
+    },
+    {
+      "name": "Circular orbit radius error",
+      "category": "physical constraint",
+      "status": "PASS",
+      "value": 6.495193272115785e-11,
+      "threshold": "< 1e-08",
+      "detail": "rk4, 10 orbits",
+      "runtime_s": 0.316050711000571
+    },
+    {
+      "name": "Convergence order (Euler)",
+      "category": "convergence",
+      "status": "PASS",
+      "value": 0.9893983055006272,
+      "threshold": "in [0.8, 1.2]",
+      "detail": "theory 1; pairwise 0.97, 0.99, 1.00",
+      "runtime_s": 0.37384885900064546
+    },
+    {
+      "name": "Convergence order (Verlet)",
+      "category": "convergence",
+      "status": "PASS",
+      "value": 2.002823325401619,
+      "threshold": "in [1.8, 2.2]",
+      "detail": "theory 2; pairwise 2.01, 2.00, 2.00",
+      "runtime_s": 0.021163038999475248
+    },
+    {
+      "name": "Convergence order (RK4)",
+      "category": "convergence",
+      "status": "PASS",
+      "value": 4.145415513441141,
+      "threshold": "in [3.8, 4.2]",
+      "detail": "theory 4; pairwise 4.24, 4.13, 4.07",
+      "runtime_s": 0.085112325999944
+    },
+    {
+      "name": "Euler energy drift (negative control)",
+      "category": "stability",
+      "status": "PASS",
+      "value": 1.0764247463815315,
+      "threshold": "> 0.5",
+      "detail": "negative control: Euler must visibly fail over 100 orbits",
+      "runtime_s": 0.12304655400021147
+    },
+    {
+      "name": "solve_ivp vs closed form (underdamped, zeta=0.1)",
+      "category": "accuracy",
+      "status": "PASS",
+      "value": 4.891953508945335e-11,
+      "threshold": "< 1e-08",
+      "detail": "",
+      "runtime_s": 0.10519545099941752
+    },
+    {
+      "name": "RK4 vs closed form (underdamped, zeta=0.1)",
+      "category": "accuracy",
+      "status": "PASS",
+      "value": 4.815477646635813e-07,
+      "threshold": "< 1e-05",
+      "detail": "",
+      "runtime_s": 0.013745285000368312
+    },
+    {
+      "name": "solve_ivp vs closed form (critical, zeta=1.0)",
+      "category": "accuracy",
+      "status": "PASS",
+      "value": 6.003975094870384e-12,
+      "threshold": "< 1e-08",
+      "detail": "",
+      "runtime_s": 0.019969451999713783
+    },
+    {
+      "name": "RK4 vs closed form (critical, zeta=1.0)",
+      "category": "accuracy",
+      "status": "PASS",
+      "value": 1.6014606163405887e-07,
+      "threshold": "< 1e-05",
+      "detail": "",
+      "runtime_s": 0.018176503000177036
+    },
+    {
+      "name": "solve_ivp vs closed form (overdamped, zeta=2.0)",
+      "category": "accuracy",
+      "status": "PASS",
+      "value": 1.0419776153014482e-11,
+      "threshold": "< 1e-08",
+      "detail": "",
+      "runtime_s": 0.025188341999637487
+    },
+    {
+      "name": "RK4 vs closed form (overdamped, zeta=2.0)",
+      "category": "accuracy",
+      "status": "PASS",
+      "value": 8.703718170632868e-07,
+      "threshold": "< 1e-05",
+      "detail": "",
+      "runtime_s": 0.013762610999947356
+    },
+    {
+      "name": "Overdamped: no overshoot",
+      "category": "physical constraint",
+      "status": "PASS",
+      "value": 5.25637185025134e-08,
+      "threshold": "> 0 (no zero crossing)",
+      "detail": "overdamped, released from rest",
+      "runtime_s": 5.994000002829125e-05
+    },
+    {
+      "name": "FTCS stable run vs exact (r = 0.4)",
+      "category": "accuracy",
+      "status": "PASS",
+      "value": 0.00016951608949028474,
+      "threshold": "< 0.001",
+      "detail": "r = 0.4, t = 0.1",
+      "runtime_s": 0.0023185619993455475
+    },
+    {
+      "name": "FTCS maximum principle (r = 0.4)",
+      "category": "physical constraint",
+      "status": "PASS",
+      "value": 0.0,
+      "threshold": "= 0",
+      "detail": "r = 0.4 with 1e-3 high-mode perturbation",
+      "runtime_s": 0.0022370199994838913
+    },
+    {
+      "name": "Von Neumann growth factor (r = 0.4)",
+      "category": "stability",
+      "status": "PASS",
+      "value": 1.0045163145733227e-08,
+      "threshold": "< 1e-06",
+      "detail": "r = 0.4: G = -0.5984, 20 steps, measured vs eps*G^n",
+      "runtime_s": 0.0001376549998894916
+    },
+    {
+      "name": "Von Neumann growth factor (r = 0.6)",
+      "category": "stability",
+      "status": "PASS",
+      "value": 1.8762769116165146e-14,
+      "threshold": "< 1e-06",
+      "detail": "r = 0.6: G = -1.3976, 20 steps, measured vs eps*G^n",
+      "runtime_s": 0.00011948799965466605
+    },
+    {
+      "name": "FTCS unstable run blows up (negative control)",
+      "category": "stability",
+      "status": "PASS",
+      "value": 4.2542407644416576e+54,
+      "threshold": "> 1e+06",
+      "detail": "negative control: r = 0.6 > 1/2 must blow up",
+      "runtime_s": 0.0014869939996060566
+    },
+    {
+      "name": "FD linear-solve residual",
+      "category": "residual",
+      "status": "PASS",
+      "value": 4.636677354047403e-13,
+      "threshold": "< 1e-10",
+      "detail": "||A u - f|| / ||f||, n = 128, sparse LU",
+      "runtime_s": 0.10612847599986708
+    },
+    {
+      "name": "FD vs exact discrete solution",
+      "category": "accuracy",
+      "status": "PASS",
+      "value": 9.325873406851315e-15,
+      "threshold": "< 1e-12",
+      "detail": "vs exact solution of the discrete system, n = 64",
+      "runtime_s": 0.016015565000088827
+    },
+    {
+      "name": "FD convergence order (max)",
+      "category": "convergence",
+      "status": "PASS",
+      "value": 2.000873896284983,
+      "threshold": "in [1.9, 2.1]",
+      "detail": "max norm, n = [16, 32, 64, 128]; theory 2",
+      "runtime_s": 0.12051599100050225
+    },
+    {
+      "name": "FD convergence order (L2)",
+      "category": "convergence",
+      "status": "PASS",
+      "value": 2.0008738962819783,
+      "threshold": "in [1.9, 2.1]",
+      "detail": "l2 norm, n = [16, 32, 64, 128]; theory 2",
+      "runtime_s": 0.160735523000767
+    },
+    {
+      "name": "FD convergence order (energy)",
+      "category": "convergence",
+      "status": "PASS",
+      "value": 2.000145823034551,
+      "threshold": "in [1.9, 2.1]",
+      "detail": "energy norm, n = [16, 32, 64, 128]; theory 2",
+      "runtime_s": 0.12297679599942057
+    },
+    {
+      "name": "FD discrete maximum principle",
+      "category": "physical constraint",
+      "status": "PASS",
+      "value": 0.002408120169853494,
+      "threshold": ">= 0",
+      "detail": "min over interior nodes; f >= 0, u = 0 on boundary  =>  u >= 0",
+      "runtime_s": 0.015661608000300475
+    },
+    {
+      "name": "FD solve time, n = 256",
+      "category": "cost",
+      "status": "PASS",
+      "value": 0.47256308200030617,
+      "threshold": "< 30",
+      "detail": "n = 256 (65 025 unknowns), wall-clock, machine-dependent",
+      "runtime_s": 0.47258425200016063
+    },
+    {
+      "name": "FEM linear-solve residual",
+      "category": "residual",
+      "status": "PASS",
+      "value": 3.955061084623563e-13,
+      "threshold": "< 1e-10",
+      "detail": "P1, h = 0.0125, PETSc LU",
+      "runtime_s": 0.6806219520003651
+    },
+    {
+      "name": "FEM P1 L2 order",
+      "category": "convergence",
+      "status": "PASS",
+      "value": 2.020285773906418,
+      "threshold": "in [1.8, 2.2]",
+      "detail": "P1, l2 norm vs h_max; theory 2",
+      "runtime_s": 0.5356531639999957
+    },
+    {
+      "name": "FEM P1 energy order",
+      "category": "convergence",
+      "status": "PASS",
+      "value": 1.0075631708624095,
+      "threshold": "in [0.85, 1.15]",
+      "detail": "P1, energy norm vs h_max; theory 1",
+      "runtime_s": 0.5526096840003447
+    },
+    {
+      "name": "FEM P2 L2 order",
+      "category": "convergence",
+      "status": "PASS",
+      "value": 3.063264763909766,
+      "threshold": "in [2.7, 3.3]",
+      "detail": "P2, l2 norm vs h_max; theory 3",
+      "runtime_s": 0.805906307999976
+    },
+    {
+      "name": "FEM P2 energy order",
+      "category": "convergence",
+      "status": "PASS",
+      "value": 2.0343711551430115,
+      "threshold": "in [1.8, 2.2]",
+      "detail": "P2, energy norm vs h_max; theory 2",
+      "runtime_s": 0.9611833629996909
+    }
+  ]
+}

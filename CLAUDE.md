@@ -16,25 +16,27 @@ It supports an application for micro1's *AI Trainer (Physical Sciences)* role. T
 ```
 physics-sim-validation/
 ├── README.md
-├── requirements.txt
-├── .github/workflows/tests.yml
+├── requirements.txt          # pinned core deps (pip)
+├── environment-fem.yml       # optional: FEniCSx + Gmsh via conda-forge
+├── .github/workflows/tests.yml   # core (pip) job + optional FEM (conda) job
 ├── src/
+│   ├── checks.py             # input validation, NonFiniteResultError, SolverFailureError
 │   ├── integrators.py        # euler, rk4, velocity_verlet (generic, NumPy-based)
 │   ├── orbit.py              # two-body problem
-│   ├── oscillator.py         # damped harmonic oscillator
-│   └── heat1d.py             # 1D heat equation, FTCS scheme
-├── tests/
-│   ├── test_orbit.py
-│   ├── test_oscillator.py
-│   └── test_heat1d.py
-├── scripts/
-│   └── make_plots.py         # regenerates every figure in figures/
-├── figures/                  # committed PNGs used in README
+│   ├── oscillator.py         # damped harmonic oscillator (under/critical/overdamped)
+│   ├── heat1d.py             # 1D heat equation, FTCS scheme
+│   ├── poisson.py            # 2D Poisson, manufactured solution, 5-point FD
+│   ├── poisson_fem.py        # optional Gmsh + FEniCSx P1/P2 solve
+│   └── verification.py       # metrics + PASS/FAIL/SKIPPED/ERROR reports
+├── tests/                    # one file per module + grader/sandbox self-tests, candidates/
+├── scripts/                  # run_poisson_study, run_verification, run_ai_evaluation,
+│                             # make_plots, build_dashboard
+├── results/ reports/ figures/ dashboard/   # generated, committed
+├── docs/                     # MATH.md, INTERVIEW_GUIDE.md
 └── ai_tasks/
-    ├── README.md             # explains the task format
-    ├── task_01_orbit_period/
-    ├── task_02_damped_oscillator/
-    └── task_03_heat_stability/
+    ├── README.md, sandbox.py, evaluate.py
+    ├── task_01_orbit_period/ … task_03_heat_stability/
+    └── task_04_poisson_fem/  # two references, flawed_answers/ (5 files)
 ```
 
 ## Module 1 — Orbit simulation (core)

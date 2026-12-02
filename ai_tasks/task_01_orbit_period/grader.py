@@ -7,14 +7,18 @@ Expected values are computed here from closed-form physics, independently of
 any candidate code, so the grader cannot be fooled by a shared bug.
 """
 
-import importlib.util
 import math
 import os
+import sys
 from pathlib import Path
 
 import pytest
 
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from sandbox import run_candidate  # noqa: E402
+
 HERE = Path(__file__).parent
+TIMEOUT_S = 10  # wall-clock seconds for the whole candidate run
 GM = 3.986004418e14  # m^3/s^2
 R0, V0 = 7000e3, 8.0e3  # m, m/s
 
@@ -27,18 +31,21 @@ TOL_AXIS = 1e-3    # relative (0.1 %)
 TOL_DRIFT = 1e-6   # relative energy drift
 
 
-def load_candidate():
-    """Import the file named by $CANDIDATE (default: reference_solution.py)."""
+def run(func_name: str, calls=((),)):
+    """Run the candidate named by $CANDIDATE (default: reference_solution.py) in a
+    separate, time-limited process (see ../sandbox.py). Candidate code is never
+    imported into the grader. A timeout or crash fails the fixture, so every
+    criterion is reported as ERROR (score 0)."""
     path = HERE / os.environ.get("CANDIDATE", "reference_solution.py")
-    spec = importlib.util.spec_from_file_location("candidate", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+    result = run_candidate(path, func_name, calls, timeout_s=TIMEOUT_S)
+    if not result.ok:
+        pytest.fail(result.error, pytrace=False)
+    return result.results
 
 
 @pytest.fixture(scope="module")
 def result():
-    return load_candidate().simulate_orbit()
+    return run("simulate_orbit")[0]
 
 
 def test_c1_returns_required_keys(result):
